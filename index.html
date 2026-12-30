@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>トーナメント表メーカー</title>
+<meta name="description" content="チーム名を入れるだけでトーナメント表ができます。島分け・シード・ランダム・3位決定戦に対応。URLを送ればだれでも見られます。無料・登録なし。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="トーナメント表">
+<meta property="og:description" content="トーナメント表をひらく（無料・登録なし）">
+<meta property="og:image" content="https://ksaito-source.github.io/tournament-maker/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d2430">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yusei+Magic&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <h1><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8h9v16H5M14 16h13" fill="none" stroke="#fff" stroke-width="3"/><path d="M5 8h9v8h13" fill="none" stroke="#ff5a5f" stroke-width="4"/></svg><span>トーナメント表メーカー</span></h1>
+  <div class="bar-act edit-only">
+    <button type="button" class="btn ghost" id="openDocs">保存した表</button>
+    <button type="button" class="btn main" id="share">URLを発行</button>
+  </div>
+  <div class="bar-act view-only">
+    <a class="btn ghost" id="fresh" href="./">新しく作る</a>
+    <button type="button" class="btn main" id="fork">コピーして編集</button>
+  </div>
+</header>
+
+<main>
+  <aside class="panel edit-only" id="panel" aria-label="表の設定"></aside>
+  <section class="stage" aria-label="トーナメント表">
+    <div class="tools">
+      <div class="seg edit-only" role="group" aria-label="表をさわったときの動き">
+        <button type="button" id="modeResult" aria-pressed="true">結果を入れる</button>
+        <button type="button" id="modeArrange" aria-pressed="false">並べかえる</button>
+      </div>
+      <button type="button" class="btn edit-only" id="random">ランダム</button>
+      <button type="button" class="btn edit-only" id="undo" disabled>元に戻す</button>
+      <span class="gap"></span>
+      <div class="zoom" role="group" aria-label="表示の大きさ">
+        <button type="button" id="zoomOut" aria-label="小さく">−</button>
+        <button type="button" id="zoomFit">全体</button>
+        <button type="button" id="zoomIn" aria-label="大きく">＋</button>
+      </div>
+      <button type="button" class="btn" id="png">画像で保存</button>
+      <button type="button" class="btn wide-only" id="print">印刷</button>
+    </div>
+    <div class="hint edit-only" id="hint"></div>
+    <div class="wall" id="wall"><div class="paper" id="paper"></div></div>
+  </section>
+</main>
+
+<nav class="tabs edit-only" aria-label="画面の切りかえ">
+  <button type="button" id="tabPanel" aria-pressed="false">チーム・設定</button>
+  <button type="button" id="tabStage" aria-pressed="true">表</button>
+</nav>
+
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>このページを使うには、ブラウザのJavaScriptをオンにしてください。</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
