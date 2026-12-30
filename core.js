@@ -44,7 +44,7 @@ export function newState(n = 8) {
   const st = {
     title: '', sub: '', teams: [], islands: [{ id: 1, name: 'A島', slots: [null] }],
     results: {}, third: true, fifth: false, force: false, custom: false,
-    layout: 'both', font: 'marker', nextId: 1,
+    layout: 'both', font: 'gothic', nextId: 1,
   };
   for (let i = 0; i < n; i++) st.teams.push({ id: st.nextId++, name: '', seed: 0, lock: false });
   resetOrder(st);
@@ -449,7 +449,7 @@ export function unpack(p) {
   const [third, fifth, force, custom, layout, font] = p.o ?? [];
   Object.assign(st, { third: !!third, fifth: !!fifth, force: !!force, custom: !!custom });
   st.layout = ['side', 'both', 'tall'].includes(layout) ? layout : 'both';
-  st.font = font === 'plain' ? 'plain' : 'marker';
+  st.font = font === 'mincho' ? 'mincho' : 'gothic';
   // 結果は1回戦から順に戻す（勝ち上がりが決まらないと次の対戦が分からないため）
   st.results = {};
   const tree = buildTree(st);

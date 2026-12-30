@@ -1,5 +1,5 @@
-import * as C from './core.js';
-import { scene, toSVG, toPNG, TAPE } from './render.js';
+import * as C from './core.js?v=2';
+import { scene, toSVG, toPNG, TAPE } from './render.js?v=2';
 
 const $ = id => document.getElementById(id);
 const narrow = matchMedia('(max-width: 860px)');
@@ -260,7 +260,7 @@ function renderPanel() {
   <section class="sec">
     <h2>見た目</h2>
     <div class="row"><span>向き</span>${seg('向き', 'layout', [['both', '左右'], ['side', '片側'], ['tall', 'たて']])}</div>
-    <div class="row"><span>文字</span>${seg('文字', 'font', [['marker', '手書き風'], ['plain', 'くっきり']])}</div>
+    <div class="row"><span>文字</span>${seg('文字', 'font', [['gothic', 'ゴシック'], ['mincho', '明朝']])}</div>
   </section>`;
   p.scrollTop = y;
   if (f) p.querySelector(`[data-f="${CSS.escape(f)}"]`)?.focus({ preventScroll: true });
