@@ -1,5 +1,5 @@
-import * as C from './core.js?v=2';
-import { scene, toSVG, toPNG, TAPE } from './render.js?v=2';
+import * as C from './core.js?v=3';
+import { scene, toSVG, toPNG, TAPE } from './render.js?v=3';
 
 const $ = id => document.getElementById(id);
 const narrow = matchMedia('(max-width: 860px)');
@@ -87,7 +87,7 @@ function setZoom(f) {
 function drawHint() {
   const h = $('hint');
   if (mode === 'result') {
-    h.innerHTML = '<span>番号のところを押すと、勝ったチームや点数を入れられます。</span>';
+    h.innerHTML = '<span>番号を押すと、勝ち負けや点数を入れられます。</span>';
     return;
   }
   const id = sel && st.islands[sel.i]?.slots[sel.k];
@@ -440,17 +440,31 @@ function toast(msg, action, fn) {
 }
 dlg.addEventListener('close', () => document.body.append($('toast')));
 
-async function savePNG() {
+function openSave() {
+  import('./xlsx.js?v=3').catch(() => {}); // 先に読んでおき、押したらすぐ保存できるようにする
+  openDialog(`<h2>ダウンロード</h2><div class="choices">
+    <button type="button" class="choice" data-act="xlsx"><b>Excel（.xlsx）</b><small>名前や点数をExcelでそのまま直せます。試合一覧のシートも付きます。</small></button>
+    <button type="button" class="choice" data-act="png"><b>画像（PNG）</b><small>LINEで送ったり、資料に貼ったりするときに。</small></button></div>
+    <div class="acts"><button type="button" class="btn" data-act="close">閉じる</button></div>`,
+  act => { dlg.close(); if (act === 'xlsx') saveXLSX(); else savePNG(); });
+}
+async function saveXLSX() {
   try {
-    const blob = await toPNG(scene(st, C.settle(st)));
-    const name = `${(st.title || 'トーナメント表').replace(/[\\/:*?"<>|]/g, '_')}.png`;
-    const file = new File([blob], name, { type: 'image/png' });
-    if (narrow.matches && navigator.canShare?.({ files: [file] })) {
-      try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; }
-    }
-    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name });
-    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-  } catch { toast('画像を作れませんでした'); }
+    const { toXLSX } = await import('./xlsx.js?v=3');
+    await saveFile(toXLSX(st, C.settle(st), TAPE), 'xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  } catch { toast('Excelファイルを作れませんでした。もう一度押してください'); }
+}
+async function savePNG() {
+  try { await saveFile(await toPNG(scene(st, C.settle(st))), 'png', 'image/png'); } catch { toast('画像を作れませんでした'); }
+}
+async function saveFile(data, ext, type) {
+  const name = `${(st.title || 'トーナメント表').replace(/[\\/:*?"<>|]/g, '_')}.${ext}`;
+  const file = new File([data], name, { type });
+  if (narrow.matches && navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(file), download: name });
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 }
 
 /* ---------- ボタン ---------- */
@@ -461,7 +475,7 @@ $('undo').onclick = undo;
 $('zoomOut').onclick = () => setZoom(1 / 1.25);
 $('zoomIn').onclick = () => setZoom(1.25);
 $('zoomFit').onclick = () => setZoom('fit');
-$('png').onclick = savePNG;
+$('save').onclick = openSave;
 $('print').onclick = () => print();
 $('share').onclick = openShare;
 $('openDocs').onclick = openDocs;

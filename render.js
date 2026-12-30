@@ -1,5 +1,5 @@
 // 表の絵を「線・四角・文字」の一覧として組み立て、SVG(画面用)と canvas(画像保存用)の両方に描く。
-import { teamById, teamLabel, islandTeams } from './core.js?v=2';
+import { teamById, teamLabel, islandTeams } from './core.js?v=3';
 
 const INK = '#1b2230', RED = '#b01e28', MUTE = '#5f6876', FAINT = '#a3abb6', PAPER = '#fff', PICK = '#1f5fae';
 const WIN = 3.4, LINE = 1.3;
